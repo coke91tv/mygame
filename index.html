@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yin-Yang Protocol</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body style="user-select: none; -webkit-user-select: none;">
+    <div id="ui-layer">
+        <div id="top-bar" class="hidden">
+            <div id="score">分数: 0</div>
+            <div id="level">武器等级: 1</div>
+            <div id="instructions">WASD: 移动 | 空格: 切换极性</div>
+            <div id="xp-bar-container">
+                <div id="xp-bar-fill"></div>
+                <div id="xp-label">经验: 0 / 500</div>
+            </div>
+            <button id="pause-btn">⏸ 暂停</button>
+        </div>
+        <div id="burst-warning" class="hidden">警告：边缘暴走已激活</div>
+        
+        <div id="player-health-bar">
+            <div id="player-health-fill"></div>
+        </div>
+        <div id="health-label">核心稳定度 (0% - 100%)</div>
+
+
+        <!-- Start Menu -->
+        <div id="start-menu">
+            <h1 class="title-huge">阴阳</h1>
+            <h2 class="title-sub">协议</h2>
+            
+            <div class="how-to-play">
+                <h3>🎮 核心生存法则</h3>
+                <ul>
+                    <li><span class="key-bind">[WASD]</span> 移动，飞船会自动射击。</li>
+                    <li><span class="key-bind">[空格键]</span> 切换飞船阴阳属性 (黑/白)。</li>
+                    <li>吸收 <b>同色子弹</b> 会给核心充能 (加血)。</li>
+                    <li>被 <b>异色子弹</b> 击中会损失能量 (扣血)。</li>
+                    <li><span class="warning">危险：</span> 血条 <b>彻底枯竭 (0%)</b> 或 <b>充能过载 (100%)</b> 都会立刻死亡！请努力保持在 50% 左右横跳。</li>
+                    <li style="margin-top: 10px; color: #88ff88;">📱 <b>手机端：</b>左半屏拖拽移动，右半屏点击切换。</li>
+                </ul>
+            </div>
+
+            <p class="select-diff-text">选择难度启动系统</p>
+            <div class="diff-buttons">
+                <button class="diff-btn" data-diff="0.8">轻松</button>
+                <button class="diff-btn" data-diff="1.0">普通</button>
+                <button class="diff-btn" data-diff="1.5">地狱</button>
+            </div>
+            
+            <div id="leaderboard-display" class="leaderboard-container">
+                <h3>全球排行榜</h3>
+                <ul id="leaderboard-list">
+                    <li>连接服务器中...</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Upgrade Menu -->
+        <div id="upgrade-menu" class="hidden">
+            <h2 class="upgrade-title">获得系统强化</h2>
+            <div id="upgrade-cards" class="cards-container">
+                <!-- Cards will be injected by JS -->
+            </div>
+        </div>
+
+        <!-- Game Over Menu -->
+        <div id="game-over" class="hidden">
+            <h1 id="game-over-title">系统崩溃</h1>
+            <p id="game-over-reason">核心过载</p>
+            <div class="score-display">最终分数: <span id="final-score">0</span></div>
+            
+            <div id="submit-score-section">
+                <input type="text" id="player-name" placeholder="输入代号上传成绩 (大写)" maxlength="8" autocomplete="off" />
+                <button id="submit-score-btn">上传成绩</button>
+            </div>
+            
+            <button id="restart-btn">重启系统</button>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pause-menu" class="hidden">
+            <h1 class="title-huge">系统已挂起</h1>
+            <p class="select-diff-text">PAUSED</p>
+            <button id="resume-btn" class="diff-btn" style="margin-top: 30px;">继续游戏</button>
+        </div>
+    </div>
+    
+    <!-- Mobile Controls -->
+    <div id="mobile-controls" class="hidden">
+        <div id="joystick-zone">
+            <div id="joystick-base">
+                <div id="joystick-stick"></div>
+            </div>
+        </div>
+        <div id="btn-switch-polarity">
+            <div class="inner-circle"></div>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+    
+    <!-- Load scripts sequentially to avoid CORS issues with file:// -->
+    <script src="src/Effects.js"></script>
+    <script src="src/Bullet.js"></script>
+    <script src="src/Enemy.js"></script>
+    <script src="src/Player.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>

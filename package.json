@@ -1,0 +1,9 @@
+{
+  "name": "polarity-shift",
+  "version": "1.0.0",
+  "description": "A Yin-Yang bullet hell roguelite",
+  "main": "src/main.js",
+  "dependencies": {
+    "@vercel/kv": "^1.0.1"
+  }
+}
