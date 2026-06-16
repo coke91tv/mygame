@@ -1,4 +1,9 @@
-import { kv } from '@vercel/kv';
+import { kv, createClient } from '@vercel/kv';
+
+const db = process.env.UPSTASH_REDIS_REST_URL ? createClient({
+    url: process.env.UPSTASH_REDIS_REST_URL,
+    token: process.env.UPSTASH_REDIS_REST_TOKEN,
+}) : kv;
 
 export default async function handler(req, res) {
     if (req.method !== 'GET') {
@@ -7,7 +12,7 @@ export default async function handler(req, res) {
 
     try {
         // Fetch top 10 scores from the 'leaderboard' sorted set
-        const topScores = await kv.zrange('leaderboard', 0, 9, { rev: true, withScores: true });
+        const topScores = await db.zrange('leaderboard', 0, 9, { rev: true, withScores: true });
         
         const leaderboard = [];
         if (topScores && topScores.length > 0) {

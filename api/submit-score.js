@@ -1,4 +1,9 @@
-import { kv } from '@vercel/kv';
+import { kv, createClient } from '@vercel/kv';
+
+const db = process.env.UPSTASH_REDIS_REST_URL ? createClient({
+    url: process.env.UPSTASH_REDIS_REST_URL,
+    token: process.env.UPSTASH_REDIS_REST_TOKEN,
+}) : kv;
 
 export default async function handler(req, res) {
     if (req.method !== 'POST') {
@@ -16,11 +21,11 @@ export default async function handler(req, res) {
         const cleanName = String(name).substring(0, 8).toUpperCase().trim();
 
         // Check if player already has a higher score
-        const existingScore = await kv.zscore('leaderboard', cleanName);
+        const existingScore = await db.zscore('leaderboard', cleanName);
         
         if (existingScore === null || score > existingScore) {
             // Add or update score in sorted set
-            await kv.zadd('leaderboard', { score: score, member: cleanName });
+            await db.zadd('leaderboard', { score: score, member: cleanName });
         }
 
         return res.status(200).json({ success: true, name: cleanName, score });
